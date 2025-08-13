@@ -1,0 +1,86 @@
+<div class="p-4 bg-gray-900 min-h-screen text-white font-sans antialiased">
+  <div class="max-w-7xl mx-auto p-6 bg-gray-800 rounded-lg shadow-xl border border-gray-700">
+    <h1 class="text-4xl font-bold text-center mb-8 text-blue-400">Gestión de Jugadores ⚽🏆</h1>
+
+    <!-- Sección de Búsqueda y Filtrado -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 items-end">
+      <!-- Filtro por Posición -->
+      <div class="flex flex-col">
+        <label for="posicion-select" class="text-sm font-medium text-gray-300 mb-2">Filtrar por Posición:</label>
+        <p-select
+          id="posicion-select"
+          [options]="posiciones"
+          [(ngModel)]="posicionSeleccionada"
+          placeholder="Selecciona una posición"
+          class="w-full"
+          panelClass="bg-gray-700 text-white rounded-md shadow-lg"
+          [style]="{'background-color': '#374151', 'border': '1px solid #4B5563', 'color': '#D1D5DB', 'border-radius': '0.5rem'}"
+          [dropdownIcon]="'pi pi-chevron-down'"
+        ></p-select>
+      </div>
+      <hr>
+
+       <!-- Búsqueda por Nombre -->
+      <div class="mb-6">
+    <label for="buscarNombre" class="block text-lg font-medium text-gray-300 mb-2">Buscar por Nombre:</label>
+    <input
+      pInputText
+      id="buscarNombre"
+      type="text"
+      name="busquedaJugador"
+      [(ngModel)]="terminoBusqueda"
+      placeholder="Escribe el nombre o apellido del jugador"
+      class="w-full p-3 rounded-lg border border-gray-600 bg-gray-800 text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+  </div>
+      <hr>
+
+      <!-- Edad Promedio y Botón de Acción -->
+      <div class="flex flex-col items-center md:items-end space-y-4 md:space-y-0 md:space-x-4">
+        <div class="text-lg font-semibold text-gray-200 bg-gray-700 p-3 rounded-lg border border-gray-600 shadow-md w-full text-center">
+          Edad Promedio: <span class="text-blue-300">{{ edadPromedio() | number:'1.0-1' }}</span>
+        </div>
+        <p-button
+          label="Eliminar Jugador Más Viejo"
+          icon="pi pi-trash"
+          (onClick)="onEliminarJugadorMasViejo()"
+          styleClass="p-button-danger p-button-rounded p-button-sm w-full mt-4 md:mt-0"
+          [style]="{'background': 'linear-gradient(to right, #EF4444, #DC2626)', 'border': 'none', 'padding': '0.75rem 1.25rem'}"
+        ></p-button>
+      </div>
+    </div>
+
+    <!-- Tabla de Jugadores -->
+    <div class="bg-gray-700 rounded-lg shadow-md border border-gray-600 overflow-hidden">
+      <p-table [value]="jugadoresFiltrados()" [paginator]="true" [rows]="10" [showCurrentPageReport]="true" currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} jugadores" [rowsPerPageOptions]="[5,10,20]">
+        <ng-template pTemplate="header">
+          <tr>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider bg-gray-700 border-b border-gray-600 rounded-tl-lg">Nombre</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider bg-gray-700 border-b border-gray-600 rounded-tl-lg">Apellido</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider bg-gray-700 border-b border-gray-600">Edad</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider bg-gray-700 border-b border-gray-600">Posición</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-jugador>
+          <tr class="hover:bg-gray-600 transition-colors duration-200">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-200">{{ jugador.nombre }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-200">{{ jugador.apellido }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-200">{{ jugador.edad }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-200">{{ jugador.posicion }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="3" class="text-center py-4 text-gray-400">No hay jugadores para mostrar.</td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="paginatorleft">
+          <p-button type="button" icon="pi pi-download" styleClass="p-button-text"></p-button>
+        </ng-template>
+        <ng-template pTemplate="paginatorright">
+          <p-button type="button" icon="pi pi-cloud" styleClass="p-button-text"></p-button>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
